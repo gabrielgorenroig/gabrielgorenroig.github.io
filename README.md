@@ -90,7 +90,7 @@ Las dos usan la misma plantilla (`_layouts/post.liquid`) y en la lista de notici
 
 - **Extracto:** por defecto es el primer párrafo (hasta la primera línea en blanco). Para cortar en otro lugar, agregar `excerpt_separator: <!--more-->` al front matter y poner `<!--more-->` en el texto.
 - **Título:** en la lista de noticias nunca se muestra; solo en la página completa. Si falta `title:`, Jekyll inventa uno a partir del nombre del archivo, así que en las modalidades 2 y 3 conviene ponerlo siempre.
-- **Fecha:** el orden lo da el campo `date:`.
+- **Fecha:** el orden lo da el campo `date:`. Desde diciembre de 2026 la lista muestra solo mes y año (`'%b %Y'` en `_includes/news.liquid`; en la página completa de una noticia, `'%B %Y'` en `_layouts/post.liquid`). Los archivos de noticias anteriores conservan el día exacto en `date:`, así que para volver a mostrarlo alcanza con poner otra vez `'%b %d, %Y'` en esas dos plantillas. Las noticias cargadas desde el CV, que solo tiene el mes, llevan día 01 (o 02 para desempatar el orden dentro del mes).
 
 ## Charlas y posters
 
