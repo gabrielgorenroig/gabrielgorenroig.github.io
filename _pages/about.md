@@ -17,7 +17,7 @@ social: true # includes social icons at the bottom of the page
 announcements:
   enabled: true # includes a list of news items
   scrollable: true # shows the first `limit` items; older ones scroll inside a box
-  limit: 5 # news items visible on the landing page; all of them also live at /news/
+  limit: 4 # news items visible on the landing page; all of them also live at /news/
 
 talks: true # includes the full list of talks from _data/talks.yml
 
