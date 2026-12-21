@@ -14,7 +14,7 @@ No se publica en el sitio (está en `exclude` en `_config.yml`).
 | Publicaciones | `_bibliography/papers.bib` | `/publications/` |
 | Blog | `_posts/*.md` (borradores en `_drafts/`) | `/blog/` |
 
-La landing se arma en `_layouts/about.liquid`; la cantidad de noticias que muestra se cambia con `announcements.limit` en `_pages/about.md`.
+La landing se arma en `_layouts/about.liquid`; la cantidad de noticias visibles se cambia con `announcements.limit` en `_pages/about.md`. Con `announcements.scrollable: true`, las más viejas quedan dentro de una caja con scroll (la altura la calcula un script en `_includes/news.liquid`); con `false`, solo se muestran esas.
 
 ## Noticias
 

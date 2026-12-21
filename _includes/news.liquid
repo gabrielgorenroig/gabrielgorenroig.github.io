@@ -7,18 +7,27 @@
 <div class="news">
   {% if news != empty %}
     {% assign news_size = news | size %}
+    {% comment %}
+      On the landing page (include.limit): with `announcements.scrollable`, all items go in a box
+      sized to show the first `announcements.limit` items, and older ones are reached by scrolling
+      inside it. Without `scrollable`, only the first `limit` items are shown.
+    {% endcomment %}
+    {% assign news_limit = news_size %}
+    {% assign news_scroll = false %}
+    {% if include.limit and page.announcements.limit and news_size > page.announcements.limit %}
+      {% if page.announcements.scrollable %}
+        {% assign news_scroll = true %}
+      {% else %}
+        {% assign news_limit = page.announcements.limit %}
+      {% endif %}
+    {% endif %}
     <div
-      class="table-responsive"
-      {% if include.limit and page.announcements.scrollable and news_size > 3 %}
-        style="max-height: 60vw"
+      class="table-responsive{% if news_scroll %} news-scroll{% endif %}"
+      {% if news_scroll %}
+        data-visible-rows="{{ page.announcements.limit }}"
       {% endif %}
     >
       <table class="table table-sm table-borderless">
-        {% if include.limit and page.announcements.limit %}
-          {% assign news_limit = page.announcements.limit %}
-        {% else %}
-          {% assign news_limit = news_size %}
-        {% endif %}
         {% for item in news limit: news_limit %}
           <tr>
             <th scope="row" style="width: 20%">{{ item.date | date: '%b %Y' }}</th>
@@ -39,6 +48,22 @@
         {% endfor %}
       </table>
     </div>
+    {% if news_scroll %}
+      <script>
+        // Size the box so that exactly the first N items are visible; older ones scroll.
+        (function () {
+          var box = document.currentScript.previousElementSibling;
+          var n = parseInt(box.dataset.visibleRows, 10);
+          function fit() {
+            var rows = box.querySelectorAll("tr");
+            if (rows.length > n) box.style.maxHeight = rows[n].offsetTop + "px";
+          }
+          fit();
+          window.addEventListener("load", fit);
+          window.addEventListener("resize", fit);
+        })();
+      </script>
+    {% endif %}
   {% else %}
     <p>No news so far...</p>
   {% endif %}

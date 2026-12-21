@@ -1416,3 +1416,10 @@ ninja-keys::part(ninja-input-wrapper) {
     margin-bottom: 0;
   }
 }
+
+// News box on the landing page: the first items are visible, older ones scroll (see _includes/news.liquid)
+.news-scroll {
+  max-height: 32rem; // fallback without JavaScript
+  overflow-y: auto;
+  border-bottom: 1px solid var(--global-divider-color);
+}
