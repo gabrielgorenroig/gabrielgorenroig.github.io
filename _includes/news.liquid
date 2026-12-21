@@ -1,6 +1,5 @@
 {% comment %}
   News list: items from `_news/` plus blog posts marked `news: true`, newest first.
-  See README.md ("News") for the three kinds of items.
 {% endcomment %}
 {% assign blog_news = site.posts | where: 'news', true %}
 {% assign news = site.news | concat: blog_news | sort: 'date' | reverse %}
