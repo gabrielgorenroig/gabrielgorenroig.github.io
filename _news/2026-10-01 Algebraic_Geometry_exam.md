@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-I passed my Algebraic Geometry final exam with a talk on the classification of quadric curves in the plane.
+I passed my Algebraic Geometry final exam with a talk on the classification of plane conics. With this, I have finally completed my PhD coursework!

@@ -9,7 +9,7 @@ No se publica en el sitio (está en `exclude` en `_config.yml`).
 | Contenido | Archivo(s) | Se muestra en |
 |---|---|---|
 | Texto de presentación, foto | `_pages/about.md` | landing (`/`) |
-| Noticias | `_news/*.md` (+ posts con `news: true`) | landing (últimas 3) y `/news/` |
+| Noticias | `_news/*.md` (+ posts con `news: true`) | landing (5 a la vista, el resto con scroll) y `/news/` |
 | Charlas y posters | `_data/talks.yml` | landing, sección "Talks" |
 | Publicaciones | `_bibliography/papers.bib` | `/publications/` |
 | Blog | `_posts/*.md` (borradores en `_drafts/`) | `/blog/` |

@@ -56,7 +56,10 @@
           var n = parseInt(box.dataset.visibleRows, 10);
           function fit() {
             var rows = box.querySelectorAll("tr");
-            if (rows.length > n) box.style.maxHeight = rows[n].offsetTop + "px";
+            if (rows.length <= n) return;
+            // Row offset inside the table, plus the box's top padding and borders (border-box sizing).
+            var pad = parseFloat(getComputedStyle(box).paddingTop);
+            box.style.maxHeight = rows[n].offsetTop + pad + (box.offsetHeight - box.clientHeight) + "px";
           }
           fit();
           window.addEventListener("load", fit);
