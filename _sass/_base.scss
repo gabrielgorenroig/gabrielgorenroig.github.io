@@ -1416,3 +1416,28 @@ ninja-keys::part(ninja-input-wrapper) {
     margin-bottom: 0;
   }
 }
+
+// News box on the landing page: the first items are visible, older ones scroll (see _includes/news.liquid)
+.news-scroll {
+  max-height: 32rem; // fallback without JavaScript
+  overflow-y: auto;
+  padding: 0.5rem 0.75rem 0;
+  margin-bottom: 1rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--global-text-color-light) transparent;
+
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--global-text-color-light);
+    border-radius: 4px;
+  }
+}
